@@ -1,0 +1,243 @@
+<title>FollowUpHub Post Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: page chrome follows the viewer's theme; three fixed 4:5 LinkedIn canvases, each a different format (photo / product / type), each paired with short notes and post copy. */
+:root{
+  --bg:#f3f3ee; --surface:#ffffff; --fg:#171916; --muted:#5f6259; --line:#e2e3dc; --accent:#29472c;
+  --ivory:#f7f7f2; --ink:#171916; --forest:#29472c; --sage:#d6edc7; --butter:#f7e69b; --blue:#e0eaf4; --lilac:#e9dff4; --chat:#ecece4;
+  --display:'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121411;--surface:#1b1e1a;--fg:#ecede6;--muted:#a3a69c;--line:#2c302a;--accent:#b9dca6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121411;--surface:#1b1e1a;--fg:#ecede6;--muted:#a3a69c;--line:#2c302a;--accent:#b9dca6;color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:72px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.intro{display:grid;gap:24px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.intro h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.01em}
+.intro h1 em{color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rules div{background:var(--surface);padding:20px 22px;display:grid;gap:4px;align-content:start;min-width:0}
+.rules b{font-size:15px}
+.rules span{color:var(--muted);font-size:14.5px}
+
+.row{display:grid;gap:32px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.pair figure{margin:0;display:grid;gap:10px;min-width:0}
+.pair figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pair figure:last-child figcaption{color:var(--accent)}
+.old{width:100%;max-width:540px;aspect-ratio:4/5;border-radius:6px;display:block;box-shadow:0 1px 2px rgb(0 0 0/.06),0 12px 40px -12px rgb(0 0 0/.18)}
+.notes{display:grid;gap:20px;min-width:0;max-width:760px}
+.fmt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.notes h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1.05}
+.notes > p{color:var(--muted);max-width:56ch}
+.notes h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.caption{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 76px 16px 18px;font-size:14.5px;white-space:pre-line;position:relative}
+.copy{position:absolute;top:10px;right:10px;font:500 12px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 10px;cursor:pointer}
+
+/* ===== posts: 1080x1350 canvas; 1cqw = 10.8px at full size ===== */
+.post{container-type:inline-size;width:100%;max-width:540px;aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;color:var(--ink);font-family:var(--body);box-shadow:0 1px 2px rgb(0 0 0/.06),0 12px 40px -12px rgb(0 0 0/.18)}
+.post .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}
+.serif{font-family:var(--display);font-weight:400;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.serif em{color:var(--forest)}
+.sign{margin-top:auto;display:flex;align-items:center;gap:1.6cqw;font-size:2.8cqw;position:relative;z-index:3}
+.sign i{width:3.2cqw;height:3.2cqw;border-radius:50%;border:.42cqw dashed currentColor;display:block;flex:none}
+.sign b{font-weight:600;letter-spacing:-.01em}
+.sign span{opacity:.7}
+
+/* Post 1 — photo */
+.p1{background:#2a211b url(assets/dinner.webp) center/cover no-repeat;color:var(--ivory)}
+.p1::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 16 12/.72) 0%,rgb(20 16 12/0) 34%,rgb(20 16 12/0) 70%,rgb(20 16 12/.7) 100%)}
+.p1 .in{z-index:1}
+.p1 .serif{font-size:10cqw;line-height:.95}
+.p1 .serif em{display:block;color:var(--butter)}
+.toast{position:absolute;right:6cqw;top:91cqw;background:var(--ivory);color:var(--ink);border-radius:3cqw;padding:2.2cqw 3cqw;display:grid;gap:.4cqw;box-shadow:0 2cqw 5cqw rgb(0 0 0/.35);font-size:2.6cqw;line-height:1.25}
+.toast small{font:500 1.9cqw var(--mono);color:var(--forest);letter-spacing:.02em}
+.toast b{font-weight:600}
+
+/* Post 2 — product */
+.p2{background:var(--sage)}
+.p2 .serif{font-size:10.4cqw;line-height:.95}
+.p2 .serif em{display:block}
+.p2 .sub{margin-top:3cqw;font-size:3.5cqw;line-height:1.35;font-weight:500;max-width:72cqw}
+.p2 .sub b{color:var(--forest)}
+.phone{box-sizing:border-box;position:absolute;right:7cqw;top:60cqw;bottom:-6cqw;width:54cqw;background:var(--ivory);border:1.5cqw solid var(--ink);border-bottom:0;border-radius:6cqw 6cqw 0 0;padding:5.2cqw 3.6cqw 0;display:flex;flex-direction:column;gap:2.4cqw;box-shadow:0 3cqw 6cqw -2cqw rgb(41 71 44/.35)}
+.phone::before{content:"";position:absolute;top:1.5cqw;left:50%;width:13cqw;height:1.8cqw;border-radius:99px;background:var(--ink);transform:translateX(-50%)}
+.hd{display:flex;align-items:center;gap:1.8cqw;font-size:2.7cqw;font-weight:600;padding-bottom:2.2cqw;border-bottom:1px solid #e4e6dd;line-height:1.2}
+.hd i{width:5.6cqw;height:5.6cqw;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:2.2cqw;flex:none}
+.hd small{display:block;font-weight:400;font-size:2.1cqw;color:#5f6259}
+.ai{margin-left:auto;font:500 2cqw var(--mono);color:var(--forest);display:flex;align-items:center;gap:.8cqw;white-space:nowrap}
+.ai::before{content:"";width:1.5cqw;height:1.5cqw;border-radius:50%;background:#4f9a5c}
+.b{font-size:2.9cqw;line-height:1.3;padding:2cqw 2.8cqw;border-radius:3cqw;max-width:86%}
+.b.them{background:var(--chat);border-bottom-left-radius:.8cqw}
+.b.us{background:var(--forest);color:var(--ivory);align-self:flex-end;border-bottom-right-radius:.8cqw}
+.set{align-self:flex-start;white-space:nowrap;display:flex;gap:1.2cqw;align-items:center;background:var(--butter);border-radius:999px;padding:1.4cqw 2.6cqw;font:500 2.4cqw var(--mono)}
+.set::before{content:"";width:1.5cqw;height:1.5cqw;border-radius:50%;background:var(--forest)}
+.p2 .clay{position:absolute;left:4cqw;top:62cqw;width:32cqw;transform:rotate(-8deg);filter:drop-shadow(0 2cqw 2.4cqw rgb(41 71 44/.25))}
+.p2 .sign{position:absolute;left:7cqw;bottom:7cqw;flex-direction:column;align-items:flex-start;gap:1cqw;max-width:30cqw}
+
+/* Post 3 — type */
+.p3{background:var(--lilac)}
+.p3 .serif.top{font-size:8.6cqw;line-height:.98}
+.p3 .serif.top em{display:block}
+.giant{position:relative;margin-block:auto}
+.giant .num{font-family:var(--display);font-size:56cqw;line-height:.78;letter-spacing:-.04em;position:relative;z-index:1}
+.giant .lbl{font-size:4.6cqw;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:3cqw;position:relative;z-index:1;max-width:52cqw}
+.giant .clay{position:absolute;right:-4cqw;bottom:-6cqw;width:38cqw;transform:rotate(12deg);filter:drop-shadow(0 2cqw 2.4cqw rgb(41 71 44/.22))}
+.resolve{position:relative;z-index:2;margin:0 -7cqw -7cqw;background:var(--ink);color:var(--ivory);padding:5.4cqw 7cqw 6cqw;display:grid;gap:3cqw}
+.resolve .serif{font-size:7.4cqw;line-height:1}
+.resolve .serif em{color:var(--butter)}
+.resolve .sign{margin-top:0}
+
+.src{color:var(--muted);font-size:13.5px;max-width:72ch}
+/* export mode: open with #export-N to render only post N at 540px (x2 device scale = 1080x1350 PNG) */
+html.export body{margin:0;padding:0}
+html.export .post{width:540px;max-width:none;border-radius:0;box-shadow:none}
+</style>
+
+<div class="wrap">
+
+  <header class="intro">
+    <p class="kicker">FollowUpHub · LinkedIn redesign · v3</p>
+    <h1>Fewer words. <em>Three different formats.</em></h1>
+    <div class="rules">
+      <div><b>The cold-reader test</b><span>Someone who has never heard of FollowUpHub should get the problem, what the product does, and who it's from in one look. Short, but never cryptic.</span></div>
+      <div><b>A different format each time</b><span>A photo, a product screen, then big type. The feed never shows the same layout twice.</span></div>
+      <div><b>No buttons in the image</b><span>LinkedIn images can't be clicked. The link goes in the first comment, which also helps reach.</span></div>
+      <div><b>Say who it's from</b><span>Every post names FollowUpHub and its category, AI follow-up CRM for real estate agents, so a stranger knows what's being sold.</span></div>
+    </div>
+  </header>
+
+  <!-- Post 1: photo -->
+  <section class="row" aria-labelledby="a-t">
+    <div class="pair">
+    <figure><figcaption>Before</figcaption><img class="old" src="assets/orig-trial.webp" alt="Original post: Check the fit before you commit, four pricing cards and a stock photo of a man with a phone"></figure>
+    <figure><figcaption>After</figcaption>
+    <div class="post p1" role="img" aria-label="Photo of an agent laughing at dinner with her kids while her phone shows a booked showing. Text: 9:47 pm. A new lead texts. She didn't reply. Her AI did.">
+      <div class="in">
+        <h4 class="serif">9:47 pm. A new lead texts.<em>She didn't reply. Her AI did.</em></h4>
+        <div class="toast"><small>FollowUpHub AI · new lead</small><b>Replied and booked a showing</b>Jordan L. · Sat 11:00 am</div>
+        <div class="sign"><i></i><b>FollowUpHub</b><span>AI follow-up CRM for real estate agents</span></div>
+      </div>
+    </div>
+    </figure>
+    </div>
+    <div class="notes">
+      <p class="fmt">Format 1 · Photo</p>
+      <h2 id="a-t">The dinner post</h2>
+      <p>Reads as problem, product, result. Hook: a lead texts during dinner. The card by the glowing phone shows FollowUpHub's AI replying and booking the showing. The sign-off says what FollowUpHub is.</p>
+      <div><h3>Post copy</h3><div class="caption" id="cap-a"><button class="copy" type="button" data-for="cap-a">Copy</button>Every agent knows this moment.
+
+You're at dinner with your kids. Your phone lights up. A new lead.
+
+Answer it, and you're the parent on their phone again. Ignore it, and by morning they've booked with someone faster.
+
+Our agents don't pick anymore. FollowUpHub's AI replies in seconds, qualifies the lead, and books the showing. They see it when they're ready.
+
+Free for 14 days. Link in the first comment.
+
+When was the last time a lead interrupted dinner?</div></div>
+      <div><h3>First comment</h3><div class="caption" id="fc-a"><button class="copy" type="button" data-for="fc-a">Copy</button>Try it free for 14 days, no card needed: followuphub.ai</div></div>
+    </div>
+  </section>
+
+  <!-- Post 2: product -->
+  <section class="row" aria-labelledby="b-t">
+    <div class="pair">
+    <figure><figcaption>Before</figcaption><img class="old" src="assets/orig-notyet.webp" alt="Original post: Not yet needs a month, small SMS card next to a stock photo of a man with a phone"></figure>
+    <figure><figcaption>After</figcaption>
+    <div class="post p2" role="img" aria-label="Text: Not until spring isn't a no. It's a date. Phone shows the AI asking which month and setting an April 2 follow-up.">
+      <div class="in">
+        <h4 class="serif">"Not until spring" isn't a no.<em>It's a date.</em></h4>
+        <p class="sub">FollowUpHub's AI asks your leads <b>when</b>, then follows up right on time.</p>
+        <img class="clay" src="assets/calendar.webp" alt="">
+        <div class="phone" aria-hidden="true">
+          <div class="hd"><i>MR</i><span>Maria R.<small>Seller lead</small></span><span class="ai">AI on</span></div>
+          <div class="b them">Selling, but not until spring.</div>
+          <div class="b us">Makes sense. Which month should I check back in?</div>
+          <div class="b them">Probably April.</div>
+          <div class="set">Follow-up set · Apr 2</div>
+        </div>
+        <div class="sign"><i></i><b>FollowUpHub</b><span>AI follow-up CRM for real estate agents</span></div>
+      </div>
+    </div>
+    </figure>
+    </div>
+    <div class="notes">
+      <p class="fmt">Format 2 · Product</p>
+      <h2 id="b-t">The "not yet" post</h2>
+      <p>Reads as problem, product, result. The headline flips a belief agents hold, the line under it names what FollowUpHub's AI does, and the phone proves it in one exchange.</p>
+      <div><h3>Post copy</h3><div class="caption" id="cap-b"><button class="copy" type="button" data-for="cap-b">Copy</button>"Not until spring" is the most expensive phrase in real estate.
+
+Most agents hear it as a no. They log it, forget it, and in April the seller lists with whoever called first.
+
+It's not a no. It's a date. You just have to ask for it, and then show up on time.
+
+FollowUpHub's AI does both. Link in the first comment.
+
+What's the vaguest "not yet" a lead has given you?</div></div>
+      <div><h3>First comment</h3><div class="caption" id="fc-b"><button class="copy" type="button" data-for="fc-b">Copy</button>See how it handles "not yet" leads, free for 14 days: followuphub.ai</div></div>
+    </div>
+  </section>
+
+  <!-- Post 3: type -->
+  <section class="row" aria-labelledby="c-t">
+    <div class="pair">
+    <figure><figcaption>Before</figcaption><img class="old" src="assets/orig-time.webp" alt="Original post: Reclaimed time needs a plan, two stat cards and a stock photo of a woman with a phone"></figure>
+    <figure><figcaption>After</figcaption>
+    <div class="post p3" role="img" aria-label="Text: You got licensed to sell homes. Not to chase texts. 10+ hours a week back. Clay hourglass.">
+      <div class="in">
+        <h4 class="serif top">You got licensed to sell homes.<em>Not to chase texts.</em></h4>
+        <div class="giant">
+          <img class="clay" src="assets/hourglass.webp" alt="">
+          <div class="num">10+</div>
+          <p class="lbl">hours a week agents lose texting, calling and emailing leads.</p>
+        </div>
+        <div class="resolve">
+          <p class="serif">FollowUpHub's AI does <em>all of it</em> for you.</p>
+          <div class="sign"><i></i><b>FollowUpHub</b><span>AI follow-up CRM for real estate agents</span></div>
+        </div>
+      </div>
+    </div>
+    </figure>
+    </div>
+    <div class="notes">
+      <p class="fmt">Format 3 · Type</p>
+      <h2 id="c-t">The time post</h2>
+      <p>Reads top to bottom as problem, cost, solution. Hook: a job agents resent. Cost: the giant 10+ and what those hours go to. Solution: a dark band naming FollowUpHub and what its AI does.</p>
+      <div><h3>Post copy</h3><div class="caption" id="cap-c"><button class="copy" type="button" data-for="cap-c">Copy</button>Nobody got their real estate license to spend the morning chasing texts.
+
+Yet that's where 10+ hours a week go: new inquiries, missed calls, "just checking in" messages to past clients.
+
+Our agents hand about 80% of that to FollowUpHub's AI and spend the time on showings instead.
+
+Link in the first comment.
+
+What would you do with 10 extra hours a week?</div></div>
+      <div><h3>First comment</h3><div class="caption" id="fc-c"><button class="copy" type="button" data-for="fc-c">Copy</button>Get those hours back, free for 14 days: followuphub.ai</div></div>
+    </div>
+  </section>
+
+  <p class="src">The photo and 3D objects were generated with Codex CLI image generation. The photo is AI-generated, so swap in a real customer photo when you have one. The chat and booking details are example content. The 80% and 10+ hour figures come from your earlier posts, so confirm them before posting.</p>
+</div>
+
+<script>
+const exp=location.hash.match(/^#export-(\d+)$/);
+if(exp){document.documentElement.classList.add('export');document.body.replaceChildren(document.querySelectorAll('.post')[exp[1]-1]);}
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',()=>{
+  const box=document.getElementById(btn.dataset.for);
+  const text=[...box.childNodes].filter(n=>n!==btn).map(n=>n.textContent).join('').trim();
+  const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500)};
+  navigator.clipboard.writeText(text).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r)});
+}));
+</script>
