@@ -61,7 +61,7 @@ Fonts (Google Fonts): `Instrument Serif` (regular and italic), `DM Sans` (400–
 CH="/c/Program Files/Google/Chrome/Application/chrome.exe"   # or msedge.exe
 "$CH" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
   --window-size=540,675 --virtual-time-budget=6000 \
-  --screenshot="C:\\path\\post-1.png" "file:///E:/path/reference-posts.html#export-1"
+  --screenshot="E:/path/post-1.png" "file:///E:/path/reference-posts.html#export-1"
 ```
 
 Use forward slashes in the `--screenshot` path. In Git Bash, a backslash right before a `$variable` stops it from expanding, so every export gets written to one file named literally `$n.png`.
