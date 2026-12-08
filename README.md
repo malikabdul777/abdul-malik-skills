@@ -8,7 +8,7 @@ My collection of agent skills for Claude Code (and other agents that support `SK
 npx skills add https://github.com/malikabdul777/abdul-malik-skills --skill <skill-name>
 ```
 
-This repo is private: you need to be invited as a collaborator and logged in to GitHub on your machine (`gh auth login`).
+Works for anyone, no GitHub login needed. Requires Node.js (for `npx`).
 
 ## Skills
 
