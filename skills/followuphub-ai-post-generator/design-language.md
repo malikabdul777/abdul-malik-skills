@@ -34,20 +34,23 @@ Fonts (Google Fonts): `Instrument Serif` (regular and italic), `DM Sans` (400–
 | Element | Size |
 |---|---|
 | Padding | 7cqw |
-| Hook | 9–10.5cqw serif |
-| Giant number | up to 56cqw |
+| Who pill (`.aud`) | 2.5cqw mono caps |
+| Problem line | 8.6–10cqw serif (big type: number 21cqw + italic line 9.6cqw) |
+| Solution line (dark band `.resolve .serif`) | 8.4cqw serif, the second half in italic butter |
 | Supporting sentence | 3.5cqw |
-| Sign-off | 2.8cqw |
+| CTA ribbon (`.ribbon`) | 2.7cqw sans 600 + "Link in comments ↓" in 2.4cqw mono |
 | UI text | 2.4–2.9cqw |
 
-**Working reference:** `reference-posts.html` contains all three formats (photo `.p1`, product `.p2`, big type `.p3`) plus the sign-off, phone mockup, notification card and dark band. Copy a block and change the content. Don't rebuild from scratch.
+**Working reference:** `reference-posts.html` contains all three formats (photo `.p1`, product `.p2`, big type `.p3`) with the who pill, phone mockup, notification card, dark solution band and CTA ribbon. `.p3` is the best example of continuity: repeated key words, and the hourglass crossing into the band. Copy a block and change the content. Don't rebuild from scratch.
 
 ## Layout rules
 
-- One focal point. The hook is the biggest thing, unless the format is big type, where the number is.
+- One focal point: the problem line is the biggest thing.
+- Align all text on one left edge, so the reading line runs straight down.
+- The CTA ribbon is the last element, full width at the bottom, with the logo mark. It isn't a button.
 - Text never sits on faces or busy areas. Use a gradient behind text on photos.
-- Objects and UI never cover text or the sign-off. Check the screenshot.
-- No CTA buttons. The sign-off says who it's from, not what to click.
+- Objects, bubbles and UI never touch text. The ribbon never covers the UI payoff (e.g. the "Follow-up set" chip). Check the screenshot.
+- At least one visual bridges two sections (e.g. an object dipping into the dark band).
 - No animation. Posts are static images.
 
 ## Export (tested)
@@ -61,4 +64,5 @@ CH="/c/Program Files/Google/Chrome/Application/chrome.exe"   # or msedge.exe
   --screenshot="C:\\path\\post-1.png" "file:///E:/path/reference-posts.html#export-1"
 ```
 
+Use forward slashes in the `--screenshot` path. In Git Bash, a backslash right before a `$variable` stops it from expanding, so every export gets written to one file named literally `$n.png`.
 Fonts load from Google Fonts, so the machine needs to be online. Always open the PNG and look at it before delivering.
