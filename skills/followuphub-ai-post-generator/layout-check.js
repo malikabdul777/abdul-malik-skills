@@ -6,6 +6,8 @@
 //  1. Gap: every content element ends at least 40 px above the CTA ribbon.
 //  2. Nothing content-like runs under the ribbon.
 //  3. An image or object never overlaps text (headline, lines, cards).
+//  4. Texts side by side in one row share a centre line.
+//  5. No card, chip, panel or other text is painted over a line of text.
 // Elements that are meant to touch or run under the ribbon (colour panels,
 // a background photo, a phone rising from the bottom, a band attached to the
 // ribbon) carry data-bleed. Their own children are still checked.
@@ -44,9 +46,17 @@
       const name = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "")
         + (el.textContent.trim() ? ` "${el.textContent.trim().slice(0, 30)}"` : "");
       const visible = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0; };
-      const content = [...post.querySelectorAll(".in *")].filter((el) =>
-        visible(el) && !el.closest(".ribbon") && !el.hasAttribute("data-bleed") && el.id !== "layout-check");
+      // Content is everything in the post's .in layer, as in the reference
+      // posts. A post built without one is checked whole: everything in .post
+      // except the ribbon and the wrappers that hold it. (Without this, a post
+      // with no .in passed every rule below unchecked.)
+      const layer = post.querySelector(".in");
+      const content = [...(layer || post).querySelectorAll("*")].filter((el) =>
+        visible(el) && !el.closest(".ribbon") && !el.contains(ribbon) && !el.hasAttribute("data-bleed") && el.id !== "layout-check");
       for (const el of content) {
+        // An <svg> is measured by the shapes it draws, which are checked one by
+        // one: a full-post svg that draws one line is not content to its edges.
+        if (el instanceof SVGSVGElement) continue;
         const r = el.getBoundingClientRect();
         const gap = (ribbonTop - r.bottom) * scale;
         if (gap < MIN_GAP) problems.push(`${name(el)} ends ${Math.round(gap)} px above the ribbon (need ${MIN_GAP})`);
@@ -114,6 +124,48 @@
           if (touches) problems.push(`image ${img.getAttribute("src")} touches ${name(t)}`);
         }
       }
+      // 5. Covered text: no card, chip, panel or other text is painted over a
+      // line of text. The browser's hit test gives the elements stacked at a
+      // point, top first; anything above the text that paints there (a
+      // background, its own words, an SVG shape) hides part of it. Images are
+      // left to rule 3, which reads their pixels. pointer-events is forced on
+      // for the test so an overlay with pointer-events:none still counts.
+      const force = document.createElement("style");
+      force.textContent = ".post, .post * { pointer-events: auto !important; }";
+      document.head.appendChild(force);
+      const lineRects = (el) => [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
+        const range = document.createRange(); range.selectNodeContents(n); return [...range.getClientRects()];
+      });
+      const inside = (rects, x, y) => rects.some((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+      const paints = (el, x, y) => {
+        const s = getComputedStyle(el);
+        if (s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+        if (el.tagName === "IMG" || el instanceof SVGSVGElement) return false; // rule 3; an svg is drawn by its shapes
+        if (el instanceof SVGElement) return el instanceof SVGGeometryElement || el instanceof SVGTextContentElement;
+        if (s.backgroundImage !== "none") return true;
+        const bg = s.backgroundColor.match(/[\d.]+/g);
+        if (bg && (bg.length < 4 ? 1 : Number(bg[3])) * Number(s.opacity) > 0.35) return true;
+        return hasText(el) && inside(lineRects(el), x, y);
+      };
+      // An inline child (an <em> in a headline) is part of the text, not over it.
+      const ownText = (hit, t) => hit === t || (t.contains(hit) && /^inline/.test(getComputedStyle(hit).display) && getComputedStyle(hit).position === "static");
+      for (const t of texts) {
+        let cover = null;
+        for (const line of lineRects(t)) {
+          if (line.width < 2 || line.height < 2) continue;
+          const xs = []; for (let x = line.left + 1; x < line.right - 1; x += 3) xs.push(x);
+          for (const x of xs) for (const y of [line.top + line.height * 0.3, line.top + line.height * 0.5, line.top + line.height * 0.7]) {
+            const stack = document.elementsFromPoint(x, y);
+            const at = stack.findIndex((hit) => ownText(hit, t));
+            if (at < 0) continue; // off screen, or the text is not hit here: no verdict
+            const above = stack.slice(0, at).find((hit) => !ownText(hit, t) && paints(hit, x, y));
+            if (above) { cover = above; break; }
+          }
+          if (cover) break;
+        }
+        if (cover) problems.push(`${name(cover).slice(0, 50)} covers part of ${name(t)}`);
+      }
+      force.remove();
     }
     const pre = document.createElement("pre");
     pre.id = "layout-check";
