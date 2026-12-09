@@ -88,6 +88,21 @@ The series should look like one brand, but no two posts should look like copies.
 
 **Variation rule:** each post differs from the one before it in at least **three** free choices, never repeats a format used in the last **three** posts, and never repeats a proof device used in the last **two** posts (a phone chat counts as one device whatever the format around it). Check this against the series log (`series-log.md`) before you design.
 
+**Scene type first.** The words decide the picture: if the proof's words are chat messages, every proof device becomes a chat in a different frame. So before writing the post's words, pick its scene type, and never one used in the last **two** posts:
+
+| Scene type | The proof's words | Proof devices that show it |
+|---|---|---|
+| Conversation | 2–5 messages between a contact and FollowUpHub | phone chat, notification card or stack, inbox list, call log, email preview |
+| Big number | One approved number and what it measures | none (big type), report card |
+| Before / after | The same step by hand and with FollowUpHub | before/after |
+| Timeline | 3–5 timestamped steps, the outcome last | timeline, calendar chip, notification stack |
+| CRM record | One contact's fields: stage, source, last activity, next step | CRM card |
+| Report card | A few labelled facts or statuses | report card |
+| Photo moment | None: a candid photo carries the post | none |
+| Object metaphor | None, or one short label | none |
+
+Then write words that fit it, and build the proof the type names: only a conversation shows chat messages.
+
 **People's names:** a contact's first name in the UI (the lead who texted, the agent it was handed to) is not reused from the last **ten** posts. A recurring "Dana" reads as a template, not a story.
 
 ## Formats
@@ -114,7 +129,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 ## Workflow
 
 1. Read the last 10 entries of the series log (`series-log.md`). If there is no log, start one.
-2. Pick one moment agents have lived through.
+2. Pick one moment agents have lived through, and its scene type (not one used in the last two posts).
 3. Fill the four slots and run the cold-reader test.
 4. Check continuity: repeated key words and a visual bridge.
 5. Pick the free choices: a format not used in the last three posts, a proof device not used in the last two, then composition, colour field, headline treatment and image direction, so at least three differ from the previous post and none repeat a recent combination. Give the people in the UI first names not used in the last ten posts.
@@ -141,6 +156,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 - A face that looks like a studio headshot or stock model, that doesn't fit the person in the post (age, role, what they wrote), or that carries a real person's name or company
 - The format matches any of the last three posts, the proof device matches either of the last two, or fewer than three free choices changed from the previous post
 - A contact's first name that appeared in any of the last ten posts
+- A scene type used in either of the last two posts, or a proof whose words don't fit its scene type (e.g. chat messages in a timeline)
 - The image repeats a recent subject, setting, shot type or light (check the log)
 - The layout is a copy of a reference post with only the words changed
 - Animation in the preview (posts are static PNGs)
