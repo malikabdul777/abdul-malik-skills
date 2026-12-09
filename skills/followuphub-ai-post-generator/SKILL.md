@@ -20,6 +20,10 @@ A FollowUpHub post has one job: a real estate agent who has never heard of us st
 - Adults read about **238 words per minute, roughly 4 words a second** (Brysbaert, 2019).
 - 1.7 s × 4 words/s means **about 7 words before they scroll past**. Billboards with 7 words or fewer got about 50% more brand recall (Blasko 1985).
 
+## Start from one claim, not a scenario
+
+Each post sells **one benefit, built on one approved claim** from the register: 10+ hours back, four channels in one place, a reply in under a minute, month to month with no contract, 250+ lead sources. Pick a claim the last **seven** posts did not build on, then the clearest way to show it: a big number, an object, a photo, a before/after, or a moment from an agent's day. A scenario (a lead texts at night, a call is missed) is one way to show a benefit, not the default; a series of missed-call stories reads as one post repeated.
+
 ## Post structure (every post, top to bottom)
 
 | # | Slot | Job | Rule | Example |
@@ -32,6 +36,7 @@ A FollowUpHub post has one job: a real estate agent who has never heard of us st
 - **Word budget:** slots 1–3 together use **about 20 words or fewer**. The ribbon doesn't count toward the limit.
 - **Proof budget:** the text inside the proof device (messages, notification lines, card fields, steps, names and times) uses **about 30 words or fewer**. The proof shows the moment at a glance; it is not a transcript. One or two short messages beat a whole conversation.
 - **Text blocks:** at most the pill, one message block, one solution line and the ribbon. Anything else is shown visually or goes in the caption.
+- **Two blocks carry the post:** the headline and one hero. The headline is the problem line, often with the solution as its second, italic half in the same serif ("They're ready now. Not in five hours. *FollowUpHub replies in under a minute.*"). The hero is one thing: a big number, an object, a photo, or one small piece of product UI. Product UI appears only when the story needs it, and then it is the hero, not an extra. Headline + a separate solution paragraph + a UI card + an object is four blocks: too many.
 
 **Cold-reader test (must pass):** show only the image to someone who has never heard of FollowUpHub. They must be able to answer:
 1. Who is it for?
@@ -130,7 +135,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 ## Workflow
 
 1. Read the last 10 entries of the series log (`series-log.md`). If there is no log, start one.
-2. Pick one moment agents have lived through, and its scene type (not one used in the last two posts).
+2. Pick one approved claim the last seven posts did not build on, the benefit it gives an agent, and its scene type (not one used in the last two posts).
 3. Fill the four slots and run the cold-reader test.
 4. Check continuity: repeated key words and a visual bridge.
 5. Pick the free choices: a format not used in the last three posts, a proof device not used in the last two, then composition, colour field, headline treatment and image direction, so at least three differ from the previous post and none repeat a recent combination. Give the people in the UI first names not used in the last ten posts.
@@ -144,6 +149,9 @@ Keep one log per series so variety survives across weeks, not only between neigh
 **First comment:** the offer and link, e.g. "Try it free for 14 days, no card needed: followuphub.ai".
 
 ## Red flags: stop and fix
+
+- More than two main blocks besides the pill and the ribbon (e.g. headline, solution paragraph, UI card and object), or a UI added where a number, object or photo would say it faster
+- The post builds on the same claim as one of the last seven, or is another scenario post when the last ones were scenarios too
 
 - The problem line is longer than 7 words, or the post uses more than about 20 words before the ribbon
 - The proof device carries more than about 30 words (a full conversation, a long list of steps or fields)

@@ -9,7 +9,7 @@ Keep `series-log.jsonl` in the folder where the series' posts are exported, one 
 ## One line per post
 
 ```json
-{"date":"2026-12-08","slug":"after-hours-lead","format":"photo-full-bleed","composition":"text-top, proof-bottom-right","colour_field":"photo","headline":"serif-italic-twist","proof":"notification-card","people":["Maya"],"scene_type":"conversation","image":{"role":"background","subject":"agent off duty, reading","setting":"living room","shot":"medium wide","light":"night lamp","people":"woman, 40s"},"prop_style":null}
+{"date":"2026-12-08","slug":"after-hours-lead","format":"photo-full-bleed","composition":"text-top, proof-bottom-right","colour_field":"photo","headline":"serif-italic-twist","proof":"notification-card","people":["Maya"],"scene_type":"conversation","claim":"clm_…","image":{"role":"background","subject":"agent off duty, reading","setting":"living room","shot":"medium wide","light":"night lamp","people":"woman, 40s"},"prop_style":null}
 ```
 
 Field values are free text, but reuse the same words for the same thing so repeats are easy to spot. Use the format names from the Formats table in `SKILL.md`.
@@ -19,6 +19,7 @@ Field values are free text, but reuse the same words for the same thing so repea
 Read the last 10 lines and check:
 
 - **Format:** not used in the last 3 posts.
+- **Claim:** the post's main claim ID not used in the last 7 posts.
 - **Scene type:** not used in the last 2 posts (see "Scene type first" in `SKILL.md`).
 - **Proof device:** not used in the last 2 posts. Use the names from the Proof device list in `SKILL.md` (e.g. `phone-chat`, `inbox-list`), so a repeat is easy to spot.
 - **Free choices:** at least 3 of format, composition, colour field, headline treatment and proof device differ from the previous post.
