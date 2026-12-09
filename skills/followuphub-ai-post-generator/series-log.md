@@ -9,7 +9,7 @@ Keep `series-log.jsonl` in the folder where the series' posts are exported, one 
 ## One line per post
 
 ```json
-{"date":"2026-12-08","slug":"after-hours-lead","format":"photo-full-bleed","composition":"text-top, proof-bottom-right","colour_field":"photo","headline":"serif-italic-twist","proof":"notification-card","image":{"role":"background","subject":"agent off duty, reading","setting":"living room","shot":"medium wide","light":"night lamp","people":"woman, 40s"},"prop_style":null}
+{"date":"2026-12-08","slug":"after-hours-lead","format":"photo-full-bleed","composition":"text-top, proof-bottom-right","colour_field":"photo","headline":"serif-italic-twist","proof":"notification-card","people":["Maya"],"image":{"role":"background","subject":"agent off duty, reading","setting":"living room","shot":"medium wide","light":"night lamp","people":"woman, 40s"},"prop_style":null}
 ```
 
 Field values are free text, but reuse the same words for the same thing so repeats are easy to spot. Use the format names from the Formats table in `SKILL.md`.
@@ -19,7 +19,9 @@ Field values are free text, but reuse the same words for the same thing so repea
 Read the last 10 lines and check:
 
 - **Format:** not used in the last 3 posts.
+- **Proof device:** not used in the last 2 posts. Use the names from the Proof device list in `SKILL.md` (e.g. `phone-chat`, `inbox-list`), so a repeat is easy to spot.
 - **Free choices:** at least 3 of format, composition, colour field, headline treatment and proof device differ from the previous post.
+- **Names:** no first name in `people` (everyone named in the UI) used in the last 10 posts.
 - **Image:** no subject, setting, shot type or light used in the last 5 posts; vary the people across the last 10 (age, gender, ethnicity, or no person at all).
 - **Prop style:** not the same as the previous post that used a prop.
 - **Combination:** the format + colour field + proof device combination is not in the last 10 lines.

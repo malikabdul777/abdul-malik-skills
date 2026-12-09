@@ -84,9 +84,11 @@ The series should look like one brand, but no two posts should look like copies.
 | Contextual CTA, "Link in comments ↓" | **Colour field**: which background (see `design-language.md`) |
 | Image style rules (candid photos, no text in images) | **Image**: subject, setting, shot type, light, and the people in it (`codex-image-gen.md`) |
 | | **Headline treatment**: plain serif with italic twist, giant number, quote marks, two-line contrast |
-| | **Proof device**: phone chat, notification card, CRM card, calendar chip, call log, email preview, timeline |
+| | **Proof device**: phone chat, notification card, notification stack, inbox list, CRM card, calendar chip, call log, email preview, report card, timeline, before/after, or none |
 
-**Variation rule:** each post differs from the one before it in at least **three** free choices, and never repeats a format used in the last **three** posts. Check this against the series log (`series-log.md`) before you design.
+**Variation rule:** each post differs from the one before it in at least **three** free choices, never repeats a format used in the last **three** posts, and never repeats a proof device used in the last **two** posts (a phone chat counts as one device whatever the format around it). Check this against the series log (`series-log.md`) before you design.
+
+**People's names:** a contact's first name in the UI (the lead who texted, the agent it was handed to) is not reused from the last **ten** posts. A recurring "Dana" reads as a template, not a story.
 
 ## Formats
 
@@ -115,7 +117,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 2. Pick one moment agents have lived through.
 3. Fill the four slots and run the cold-reader test.
 4. Check continuity: repeated key words and a visual bridge.
-5. Pick the free choices: a format not used in the last three posts, then composition, colour field, headline treatment, proof device and image direction, so at least three differ from the previous post and none repeat a recent combination.
+5. Pick the free choices: a format not used in the last three posts, a proof device not used in the last two, then composition, colour field, headline treatment and image direction, so at least three differ from the previous post and none repeat a recent combination. Give the people in the UI first names not used in the last ten posts.
 6. Choose images that pass the image test, and generate them with Codex using the variation lists in `codex-image-gen.md`.
 7. Build the post on a 1080×1350 HTML canvas from the shared pieces in `design-language.md`. The posts in `reference-posts.html` are examples of the finish, not templates to copy.
 8. Screenshot it, run the layout check (`layout-check.js`, see `design-language.md`) and check every red flag. Fix, then export to PNG.
@@ -137,7 +139,8 @@ Keep one log per series so variety survives across weeks, not only between neigh
 - A card, line or object less than 40 px above the CTA ribbon, or a post that fails the layout check
 - A face where the real app would show none, or a cut-out person standing in the layout
 - A face that looks like a studio headshot or stock model, that doesn't fit the person in the post (age, role, what they wrote), or that carries a real person's name or company
-- The format matches any of the last three posts, or fewer than three free choices changed from the previous post
+- The format matches any of the last three posts, the proof device matches either of the last two, or fewer than three free choices changed from the previous post
+- A contact's first name that appeared in any of the last ten posts
 - The image repeats a recent subject, setting, shot type or light (check the log)
 - The layout is a copy of a reference post with only the words changed
 - Animation in the preview (posts are static PNGs)
