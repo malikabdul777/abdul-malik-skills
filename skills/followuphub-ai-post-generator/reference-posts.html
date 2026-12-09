@@ -107,6 +107,37 @@ p{margin:0}
 .resolve .serif em{color:var(--butter)}
 .resolve .sign{margin-top:0}
 
+
+/* Post 4 — before / after on a split field */
+.p4{background:var(--ivory)}
+.p4 .aud{background:var(--sage)}
+.p4 .serif{font-size:10.4cqw;line-height:.95}
+.p4 .serif em{display:block}
+.split{position:absolute;left:0;right:0;top:47cqw;bottom:9.5cqw;display:grid;grid-template-columns:1fr 1fr}
+.split>div{padding:5.6cqw 5cqw 0 7cqw;display:flex;flex-direction:column;gap:3cqw}
+.split .was{background:var(--lilac)}
+.split .now{background:var(--sage);padding-left:5cqw}
+.split h5{margin:0 0 1cqw;font:500 2.3cqw var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.split .now h5{color:var(--forest)}
+.step{background:var(--ivory);border-radius:2.4cqw;padding:2.6cqw 2.8cqw;font-size:3.2cqw;line-height:1.25;display:grid;gap:.4cqw;box-shadow:0 1cqw 2.4cqw -1cqw rgb(23 25 22/.18)}
+.step small{font:500 2.3cqw var(--mono);color:#5f6259}
+.was .step:last-child{opacity:.55;text-decoration:line-through}
+.now .step:last-child{background:var(--butter)}
+.p4 .ribbon{margin-top:auto}
+
+/* Post 5 — timeline on deep forest */
+.p5{background:var(--forest);color:var(--ivory)}
+.p5 .aud{background:var(--butter)}
+.p5 .serif{font-size:9.6cqw;line-height:.95}
+.p5 .serif em{display:block;color:var(--butter)}
+.line{position:relative;margin-top:9cqw;padding-left:7cqw;display:grid;gap:5cqw}
+.line::before{content:"";position:absolute;left:1.6cqw;top:1.5cqw;bottom:1.5cqw;width:.5cqw;background:rgb(247 247 242/.25);border-radius:9px}
+.tick{position:relative;display:grid;grid-template-columns:21cqw 1fr;gap:3cqw;align-items:baseline;font-size:3.6cqw;line-height:1.25}
+.tick::before{content:"";position:absolute;left:-6.6cqw;top:.9cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--forest);border:.5cqw solid var(--sage)}
+.tick small{font:500 2.6cqw var(--mono);color:var(--sage);white-space:nowrap}
+.tick.end span{background:var(--butter);color:var(--ink);border-radius:999px;padding:.8cqw 2.6cqw;justify-self:start;font-weight:600}
+.tick.end::before{background:var(--butter);border-color:var(--butter)}
+.p5 .ribbon{margin-top:auto}
 .src{color:var(--muted);font-size:13.5px;max-width:72ch}
 /* export mode: open with #export-N to render only post N at 540px (x2 device scale = 1080x1350 PNG) */
 html.export body{margin:0;padding:0}
@@ -117,7 +148,7 @@ html.export .post{width:540px;max-width:none;border-radius:0;box-shadow:none}
 
   <header class="intro">
     <p class="kicker">FollowUpHub · LinkedIn redesign · v3</p>
-    <h1>Fewer words. <em>Three different formats.</em></h1>
+    <h1>Fewer words. <em>A different look every post.</em></h1>
     <div class="rules">
       <div><b>The cold-reader test</b><span>Someone who has never heard of FollowUpHub should get the problem, what the product does, and who it's from in one look. Short, but never cryptic.</span></div>
       <div><b>A different format each time</b><span>A photo, a product screen, then big type. The feed never shows the same layout twice.</span></div>
@@ -171,7 +202,7 @@ When was the last time a lead interrupted dinner?</div></div>
         <h4 class="serif">"Not until spring" isn't a no.<em>It's a date.</em></h4>
         <p class="sub">FollowUpHub's AI asks your leads <b>when</b>, then follows up right on time.</p>
         <img class="clay" src="assets/calendar.webp" alt="">
-        <div class="phone" aria-hidden="true">
+        <div class="phone" data-bleed aria-hidden="true">
           <div class="hd"><i>MR</i><span>Maria R.<small>Seller lead</small></span><span class="ai">AI on</span></div>
           <div class="b them">Selling, but not until spring.</div>
           <div class="b us">Makes sense. Which month should I check back in?</div>
@@ -210,7 +241,7 @@ What's the vaguest "not yet" a lead has given you?</div></div>
         <span class="aud">For real estate agents</span>
         <h4 class="msg"><b>10+ hrs</b><em>a week lost chasing leads.</em></h4>
         <img class="clay" src="assets/hourglass.webp" alt="">
-        <div class="resolve">
+        <div class="resolve" data-bleed>
           <p class="serif">Let FollowUpHub's AI <em>do the chasing.</em></p>
         </div>
         <div class="ribbon"><i></i>Take your 10 hours back, free for 14 days<span>Link in comments ↓</span></div>
@@ -232,6 +263,66 @@ Link in the first comment.
 
 What would you do with 10 extra hours a week?</div></div>
       <div><h3>First comment</h3><div class="caption" id="fc-c"><button class="copy" type="button" data-for="fc-c">Copy</button>Get those hours back, free for 14 days: followuphub.ai</div></div>
+    </div>
+  </section>
+
+
+  <!-- Post 4: before / after -->
+  <section class="row" aria-labelledby="d-t">
+    <div class="pair">
+    <figure><figcaption>Example</figcaption>
+    <div class="post p4" role="img" aria-label="Same lead, two follow-ups. Left, manual: call back tomorrow, forgot, listed with someone else. Right, FollowUpHub's AI: replied by text, checked in, showing booked.">
+      <div class="in">
+        <span class="aud">For real estate agents</span>
+        <h4 class="serif">Same lead.<em>Two follow-ups.</em></h4>
+        <div class="split" data-bleed aria-hidden="true">
+          <div class="was" data-bleed><h5>You, by hand</h5>
+            <div class="step"><small>Day 1</small>"I'll call back tomorrow"</div>
+            <div class="step"><small>Day 4</small>Slipped off the list</div>
+            <div class="step"><small>Day 14</small>Listed with someone else</div>
+          </div>
+          <div class="now" data-bleed><h5>FollowUpHub's AI</h5>
+            <div class="step"><small>Day 1 · 42 sec</small>Replied by text</div>
+            <div class="step"><small>Day 4</small>Checked in by email</div>
+            <div class="step"><small>Day 14</small>Showing booked</div>
+          </div>
+        </div>
+        <div class="ribbon"><i></i>Never let a lead go quiet, free for 14 days<span>Link in comments ↓</span></div>
+      </div>
+    </div>
+    </figure>
+    </div>
+    <div class="notes">
+      <p class="fmt">Format · Before / after · Split field</p>
+      <h2 id="d-t">The two-follow-ups post</h2>
+      <p>Both halves use the same structure, so the eye compares them row by row. The colour field is a split (lilac and sage) under an ivory headline, and the proof is a stack of step cards instead of a phone. The 42-second figure is an example; replace it with a verified number or drop it.</p>
+    </div>
+  </section>
+
+  <!-- Post 5: timeline -->
+  <section class="row" aria-labelledby="e-t">
+    <div class="pair">
+    <figure><figcaption>Example</figcaption>
+    <div class="post p5" role="img" aria-label="One lead. Five touches. None from you. Timeline: Friday 9:47 pm text reply, 9:48 pm asks about timing, Monday email with listings, Thursday check-in text, Saturday showing booked.">
+      <div class="in">
+        <span class="aud">For real estate agents</span>
+        <h4 class="serif">One lead. Five touches.<em>None of them from you.</em></h4>
+        <div class="line" aria-hidden="true">
+          <div class="tick"><small>Fri 9:47 pm</small><span>Replies to the new lead by text</span></div>
+          <div class="tick"><small>Fri 9:48 pm</small><span>Asks when they want to move</span></div>
+          <div class="tick"><small>Mon 8:00 am</small><span>Emails three matching listings</span></div>
+          <div class="tick"><small>Thu 6:15 pm</small><span>Checks in by text</span></div>
+          <div class="tick end"><small>Sat 11:00 am</small><span>Showing booked</span></div>
+        </div>
+        <div class="ribbon"><i></i>Hand off all five touches, free for 14 days<span>Link in comments ↓</span></div>
+      </div>
+    </div>
+    </figure>
+    </div>
+    <div class="notes">
+      <p class="fmt">Format · Timeline · Deep forest field</p>
+      <h2 id="e-t">The five-touches post</h2>
+      <p>No photo or object: the timeline is the picture. The forest field and butter pill change the feel of the series while the type, pill and ribbon keep it recognisable. The times and steps are example content.</p>
     </div>
   </section>
 

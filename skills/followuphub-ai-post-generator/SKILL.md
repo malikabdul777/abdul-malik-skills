@@ -12,7 +12,7 @@ A FollowUpHub post has one job: a real estate agent who has never heard of us st
 **Every line has exactly one job.** If a line has no job, cut it. If a job has no line, the post is broken. Never fix "too much text" by deleting the context, and never fix "missing context" by adding sentences.
 
 **What we sell:** FollowUpHub.ai is an AI-powered real estate CRM that calls, texts, emails and nurtures leads, and books appointments. Audience: real estate agents and teams. Tagline: "You show the homes. We keep leads moving."
-**Offer facts (verify before use):** 14-day trial, no card needed · CAD 49.99/month basic · month-to-month · annual plan = 2 months free · 250+ lead-source integrations. Stats used in older posts: about 80% of follow-ups automated, 10+ hours a week saved. Confirm both with the user before publishing.
+**Facts come from the claim register, never from memory.** In the FollowUpHub repo, read `knowledge/followuphub/claims.jsonl` and use only claims whose `publicationStatus` is `approved`. Follow each claim's `limits` exactly (for example, a customer's testimonial result must read as one team's result, never as an average), and never use a `withdrawn` claim. If a fact you want is not there, leave it out or ask the user; do not add it. Outside that repo, ask the user for the current offer facts. As of 2026-12-08 the register's offer was: 14-day trial with no credit card · CAD 49.99/month Basic · month to month · yearly billing gives 2 months free. Prices change, so check the register first.
 
 ## Why so few words (research)
 
@@ -61,34 +61,66 @@ If any answer is "no idea", the post fails.
 
 ## Images
 
-Every image must make sense in the post and blend into it. Each image does one of two jobs:
+Every image must make sense in the post and blend into it. Each image does one of three jobs:
 
 | Role | What it is | How to blend it in |
 |---|---|---|
 | **Background** | A full-bleed photo of the story's moment (e.g. an agent at dinner, phone glowing) | Text on calm areas only, with a gradient behind it. Never on faces. Put product UI next to what it refers to. |
-| **Supporting asset** | A 3D clay object that stands for the idea (hourglass = time, calendar = timing) | Transparent PNG with a soft shadow. Never covers text or the logo. Use it as the bridge between sections when possible. |
+| **Supporting asset** | An object that stands for the idea (hourglass = time, calendar = timing), in one of the prop styles in `codex-image-gen.md` (clay, paper cut-out, real object) | Transparent PNG with a soft shadow. Never covers text or the logo. Use it as the bridge between sections when possible. Don't use the same prop style twice in a row. |
+| **Face in the UI** | A small profile photo where the real app would show one: a chat header, a message bubble, an inbox row, an incoming-call card, an "assigned to" chip, a team row in a report | Sized and finished like the app's own avatar (round, its ring or online dot). It belongs to that post's person: the lead who texted, the seller asking, the agents on the team. See "Faces in the UI" in `codex-image-gen.md`. |
 
 **Image test:** cover the image. Does the post lose meaning? If not, the image is decoration: replace it or remove it. People appear only when they are the story.
 
-## Formats (rotate, never repeat back-to-back)
+**Faces bring the human touch, inside the product.** Text-only and object-only posts feel cold, but a big stock person beside the message has nothing to do with it. Instead, put small faces where a real app would show them. A face goes only where the interface itself would carry a photo; a headline, a timeline line or an empty corner never gets one. If a post has no such spot, it has no face. Never use a cut-out person standing in the layout.
 
-| Format | Use when | Build |
+## Fixed and free: alike as a series, different every post
+
+The series should look like one brand, but no two posts should look like copies. Split every decision into two kinds:
+
+| Fixed (never change) | Free (must change from post to post) |
+|---|---|
+| Fonts, colour tokens, who pill, CTA ribbon with logo mark | **Format** (table below) |
+| One left reading line, the word budget, the cold-reader test | **Composition**: where the text block sits (top, bottom, left column, over a band) and where the proof sits |
+| Contextual CTA, "Link in comments ↓" | **Colour field**: which background (see `design-language.md`) |
+| Image style rules (candid photos, no text in images) | **Image**: subject, setting, shot type, light, and the people in it (`codex-image-gen.md`) |
+| | **Headline treatment**: plain serif with italic twist, giant number, quote marks, two-line contrast |
+| | **Proof device**: phone chat, notification card, CRM card, calendar chip, call log, email preview, timeline |
+
+**Variation rule:** each post differs from the one before it in at least **three** free choices, and never repeats a format used in the last **three** posts. Check this against the series log (`series-log.md`) before you design.
+
+## Formats
+
+Recipes, not templates. Build each one fresh from the shared pieces in `design-language.md`.
+
+| Format | Use when | Recipe |
 |---|---|---|
-| Photo | The story is a human moment | Background photo + one UI card tying it to the product |
-| Product | The point is something the AI does | Phone mockup showing the conversation and the outcome chip, plus a clay object |
-| Big type | The point is a number | Giant number + what it costs, then a dark band with the solution |
+| Photo, full-bleed | The story is a human moment | Story photo fills the canvas; text on the calm area with a gradient; one proof card next to what it refers to |
+| Photo, split | The moment and the result are two halves | Photo on one half (top or side), a solid colour field with the text and proof on the other; the proof overlaps the seam |
+| Photo, inset | The setting matters less than the person's reaction | Solid colour field; the photo sits as a rounded card at a slight angle; text above or beside it |
+| Product, phone | The point is something the AI says or does | Phone mockup with the conversation and the outcome chip; an object or second card as the bridge |
+| Product, notification stack | Many small things happen without the agent | 3–4 stacked notification cards with times, slightly fanned; the last one is the outcome |
+| Big type | The point is a number | Giant number + what it costs, then a band with the solution; an object crosses into the band |
+| Before / after | Manual vs automated, or old vs new habit | Two halves in contrasting fields, same structure on both sides, the solution named on the "after" side |
+| Customer quote | A real, permitted customer quote exists | Large quote in serif, name and role, small portrait only if permitted; never invent a quote |
+| Timeline | The point is timing or a sequence | A horizontal or vertical line of 3–5 timestamped steps, the AI's steps marked, the outcome at the end |
+| Still life | The idea is best said with an object | One large object or prop photo carries the idea; the headline sits in its empty space |
 
-More ideas: before/after split, customer quote, pipeline diagram.
+## Series log
+
+Keep one log per series so variety survives across weeks, not only between neighbours. See `series-log.md` for the format. Read it before you pick a format, and add a line after you export.
 
 ## Workflow
 
-1. Pick one moment agents have lived through.
-2. Fill the four slots and run the cold-reader test.
-3. Check continuity: repeated key words and a visual bridge.
-4. Pick a format different from the neighbouring posts. Choose images that pass the image test, and generate them with Codex (`codex-image-gen.md`).
-5. Build the post on a 1080×1350 HTML canvas, starting from `reference-posts.html` (see `design-language.md`).
-6. Screenshot it and check every red flag. Fix, then export to PNG.
-7. Deliver three things: the PNG, the caption, and the first comment.
+1. Read the last 10 entries of the series log (`series-log.md`). If there is no log, start one.
+2. Pick one moment agents have lived through.
+3. Fill the four slots and run the cold-reader test.
+4. Check continuity: repeated key words and a visual bridge.
+5. Pick the free choices: a format not used in the last three posts, then composition, colour field, headline treatment, proof device and image direction, so at least three differ from the previous post and none repeat a recent combination.
+6. Choose images that pass the image test, and generate them with Codex using the variation lists in `codex-image-gen.md`.
+7. Build the post on a 1080×1350 HTML canvas from the shared pieces in `design-language.md`. The posts in `reference-posts.html` are examples of the finish, not templates to copy.
+8. Screenshot it, run the layout check (`layout-check.js`, see `design-language.md`) and check every red flag. Fix, then export to PNG.
+9. Add the post's line to the series log.
+10. Deliver three things: the PNG, the caption, and the first comment.
 
 **Caption:** the hook goes in the first line, about 200 characters before "see more". Then short paragraphs: the story, what FollowUpHub does, "Link in the first comment.", and an easy closing question.
 **First comment:** the offer and link, e.g. "Try it free for 14 days, no card needed: followuphub.ai".
@@ -102,6 +134,12 @@ More ideas: before/after split, customer quote, pipeline diagram.
 - A generic CTA copied across posts, a drawn button, or "click here"
 - A stock person with no role in the story; an image that fails the image test
 - An object or bubble touching text, a face covered, or the ribbon covering the UI payoff
-- Every post in the series uses the same layout
+- A card, line or object less than 40 px above the CTA ribbon, or a post that fails the layout check
+- A face where the real app would show none, or a cut-out person standing in the layout
+- A face that looks like a studio headshot or stock model, that doesn't fit the person in the post (age, role, what they wrote), or that carries a real person's name or company
+- The format matches any of the last three posts, or fewer than three free choices changed from the previous post
+- The image repeats a recent subject, setting, shot type or light (check the log)
+- The layout is a copy of a reference post with only the words changed
 - Animation in the preview (posts are static PNGs)
 - A white halo around a 3D object; invented stats stated as fact
+- A fact that is not an approved claim, a claim used beyond its `limits`, or a withdrawn claim
