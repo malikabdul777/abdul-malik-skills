@@ -30,6 +30,7 @@ A FollowUpHub post has one job: a real estate agent who has never heard of us st
 | 4 | CTA ribbon | Get the click | Butter strip at the very bottom with the logo mark (see CTA ribbon) | "Take your 10 hours back, free for 14 days · Link in comments ↓" |
 
 - **Word budget:** slots 1–3 together use **about 20 words or fewer**. The ribbon doesn't count toward the limit.
+- **Proof budget:** the text inside the proof device (messages, notification lines, card fields, steps, names and times) uses **about 30 words or fewer**. The proof shows the moment at a glance; it is not a transcript. One or two short messages beat a whole conversation.
 - **Text blocks:** at most the pill, one message block, one solution line and the ribbon. Anything else is shown visually or goes in the caption.
 
 **Cold-reader test (must pass):** show only the image to someone who has never heard of FollowUpHub. They must be able to answer:
@@ -92,10 +93,10 @@ The series should look like one brand, but no two posts should look like copies.
 
 | Scene type | The proof's words | Proof devices that show it |
 |---|---|---|
-| Conversation | 2–5 messages between a contact and FollowUpHub | phone chat, notification card or stack, inbox list, call log, email preview |
+| Conversation | 1–3 short messages between a contact and FollowUpHub | phone chat, notification card or stack, inbox list, call log, email preview |
 | Big number | One approved number and what it measures | none (big type), report card |
 | Before / after | The same step by hand and with FollowUpHub | before/after |
-| Timeline | 3–5 timestamped steps, the outcome last | timeline, calendar chip, notification stack |
+| Timeline | 3–4 short timestamped steps, the outcome last | timeline, calendar chip, notification stack |
 | CRM record | One contact's fields: stage, source, last activity, next step | CRM card |
 | Report card | A few labelled facts or statuses | report card |
 | Photo moment | None: a candid photo carries the post | none |
@@ -119,7 +120,7 @@ Recipes, not templates. Build each one fresh from the shared pieces in `design-l
 | Big type | The point is a number | Giant number + what it costs, then a band with the solution; an object crosses into the band |
 | Before / after | Manual vs automated, or old vs new habit | Two halves in contrasting fields, same structure on both sides, the solution named on the "after" side |
 | Customer quote | A real, permitted customer quote exists | Large quote in serif, name and role, small portrait only if permitted; never invent a quote |
-| Timeline | The point is timing or a sequence | A horizontal or vertical line of 3–5 timestamped steps, the AI's steps marked, the outcome at the end |
+| Timeline | The point is timing or a sequence | A horizontal or vertical line of 3–4 short timestamped steps, the AI's steps marked, the outcome at the end |
 | Still life | The idea is best said with an object | One large object or prop photo carries the idea; the headline sits in its empty space |
 
 ## Series log
@@ -145,6 +146,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 ## Red flags: stop and fix
 
 - The problem line is longer than 7 words, or the post uses more than about 20 words before the ribbon
+- The proof device carries more than about 30 words (a full conversation, a long list of steps or fields)
 - The post is missing who it's for, what FollowUpHub does, or the CTA (the cold-reader test fails)
 - A cryptic minimal line, e.g. "10+ hours a week, back." Back from what? For whom?
 - The sections read as separate boxes: no repeated key words, no visual bridge
