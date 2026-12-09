@@ -116,7 +116,10 @@ and read its verdict from the same page:
 It fails a post when:
 - any element (other than `data-bleed` ones) ends less than 40 px above the ribbon, or runs under it;
 - the painted pixels of an image or object come within 8 px of a line of text. It reads the PNG's alpha, so transparent corners don't count; `--allow-file-access-from-files` lets it read local files.
+- a card, chip, panel or another text is painted over a line of text, even partly (a status chip tucked under the next message card). Only elements that paint there count: a background of 35% opacity or more, a background image, their own words, or an SVG shape. An empty wrapper or a faint tint above the text does not, and neither does an `<em>` inside a headline. Images are left to the alpha rule above.
 - two single-line texts side by side in one row (a flex or grid row) sit more than 2 px off one centre line. A label with a second line under it is not compared, and neither is a row aligned on the baseline on purpose (`align-items:baseline`, e.g. a small timestamp beside larger text), so check those rows by eye.
+
+It checks the post's `.in` layer when there is one, as in the reference posts; a post without `.in` is checked whole, except the ribbon. An `<svg>` counts by the shapes it draws, not its box, so a full-post svg that draws one connector line is fine.
 
 A profile photo marked `data-ui` may sit right next to its own label, as in any app; it fails only on a real overlap. Other images keep the 8 px margin.
 
