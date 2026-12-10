@@ -8,6 +8,7 @@
 //  3. An image or object never overlaps text (headline, lines, cards).
 //  4. Texts side by side in one row share a centre line.
 //  5. No card, chip, panel or other text is painted over a line of text.
+//  6. Every dot on a timeline's line is centred on that line.
 // Elements that are meant to touch or run under the ribbon (colour panels,
 // a background photo, a phone rising from the bottom, a band attached to the
 // ribbon) carry data-bleed. Their own children are still checked.
@@ -183,6 +184,56 @@
         if (cover) problems.push(`${name(cover).slice(0, 50)} covers part of ${name(t)}`);
       }
       force.remove();
+      // 6. Timeline dots: a dot that sits on a timeline's line is centred on
+      // it. The line and the dots are usually ::before boxes placed by two
+      // separate offsets (the line from the card, each dot from its step),
+      // which drift apart by a few px. Lines and dots are found by shape: a
+      // line is a thin bar, a dot a small round box near it.
+      const DOT_ALIGN = 2; // full-size px
+      const shapes = [];
+      const tag = (el) => el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).join(".") : "");
+      const positioned = (el) => { let cb = el; while (cb && cb !== post && getComputedStyle(cb).position === "static") cb = cb.parentElement; return cb; };
+      const transformed = (el) => { for (let a = el; a && a !== post; a = a.parentElement) if (getComputedStyle(a).transform !== "none") return true; return false; };
+      const painted = (s) => {
+        const bg = s.backgroundColor.match(/[\d.]+/g);
+        return s.backgroundImage !== "none" || (bg && (bg.length < 4 || Number(bg[3]) > 0)) || parseFloat(s.borderTopWidth) > 0;
+      };
+      const addShape = (label, s, box) => {
+        if (!box || !(box.width > 0) || !(box.height > 0) || !painted(s)) return;
+        const radius = parseFloat(s.borderTopLeftRadius);
+        const round = /%$/.test(s.borderTopLeftRadius) ? radius >= 40 : radius >= Math.min(box.width, box.height) / 2 - 1;
+        shapes.push({ label, round, ...box, cx: box.left + box.width / 2, cy: box.top + box.height / 2 });
+      };
+      for (const el of content) {
+        if (el instanceof SVGElement || transformed(el)) continue;
+        addShape(tag(el), getComputedStyle(el), el.getBoundingClientRect());
+        for (const which of ["::before", "::after"]) {
+          const s = getComputedStyle(el, which);
+          if (s.content === "none" || s.content === "normal" || s.display === "none" || s.position !== "absolute") continue;
+          const cb = positioned(el); if (!cb) continue;
+          const r = cb.getBoundingClientRect();
+          const left = parseFloat(s.left), top = parseFloat(s.top), width = parseFloat(s.width), height = parseFloat(s.height);
+          if ([left, top, width, height].some(Number.isNaN)) continue;
+          const x = r.left + cb.clientLeft + left, y = r.top + cb.clientTop + top;
+          addShape(`${tag(el)}${which}`, s, { left: x, top: y, width, height, right: x + width, bottom: y + height });
+        }
+      }
+      const px = (n) => n / scale; // full-size px to CSS px
+      const isDot = (d) => d.round && d.width >= px(8) && d.width <= px(60) && Math.abs(d.width - d.height) <= px(2);
+      for (const line of shapes) {
+        const vertical = line.width <= px(16) && line.height >= px(80) && line.height >= line.width * 6;
+        const horizontal = line.height <= px(16) && line.width >= px(80) && line.width >= line.height * 6;
+        if (!vertical && !horizontal) continue;
+        for (const dot of shapes.filter(isDot)) {
+          // On the line: within its length, and near enough across it that the
+          // dot is meant to sit on it (a dot more than its own width away is
+          // something else, such as an icon in the next column).
+          const along = vertical ? dot.cy >= line.top - dot.height / 2 && dot.cy <= line.bottom + dot.height / 2 : dot.cx >= line.left - dot.width / 2 && dot.cx <= line.right + dot.width / 2;
+          const off = Math.abs(vertical ? dot.cx - line.cx : dot.cy - line.cy) * scale;
+          if (!along || off > Math.max(dot.width, dot.height) * scale) continue;
+          if (off > DOT_ALIGN) problems.push(`timeline dot ${dot.label} is ${Math.round(off)} px off the centre of its line ${line.label} (max ${DOT_ALIGN}); place line and dots from one shared x`);
+        }
+      }
     }
     const pre = document.createElement("pre");
     pre.id = "layout-check";
