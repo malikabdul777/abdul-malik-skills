@@ -125,7 +125,7 @@ Recipes, not templates. Build each one fresh from the shared pieces in `design-l
 | Big type | The point is a number | Giant number + what it costs, then a band with the solution; an object crosses into the band |
 | Before / after | Manual vs automated, or old vs new habit | Two halves in contrasting fields, same structure on both sides, the solution named on the "after" side |
 | Customer quote | A real, permitted customer quote exists | Large quote in serif, name and role, small portrait only if permitted; never invent a quote |
-| Timeline | The point is timing or a sequence | A horizontal or vertical line of 3–4 short timestamped steps, the AI's steps marked, the outcome at the end |
+| Timeline | The point is timing or a sequence | A horizontal or vertical line of 3–4 short timestamped steps, the AI's steps marked, the outcome at the end. Every dot sits centred on the line: set the line and the dots from one shared x (a `--rail` variable, as in the reference timeline), never from separate offsets; the layout check fails a dot more than 2 px off |
 | Still life | The idea is best said with an object | One large object or prop photo carries the idea; the headline sits in its empty space |
 
 ## Series log

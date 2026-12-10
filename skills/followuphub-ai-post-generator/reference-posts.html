@@ -130,10 +130,11 @@ p{margin:0}
 .p5 .aud{background:var(--butter)}
 .p5 .serif{font-size:9.6cqw;line-height:.95}
 .p5 .serif em{display:block;color:var(--butter)}
-.line{position:relative;margin-top:9cqw;padding-left:7cqw;display:grid;gap:5cqw}
-.line::before{content:"";position:absolute;left:1.6cqw;top:1.5cqw;bottom:1.5cqw;width:.5cqw;background:rgb(247 247 242/.25);border-radius:9px}
+/* One x for the line and every dot: --rail is the centre of both, --pad the steps' indent. */
+.line{--rail:1.85cqw;--pad:7cqw;position:relative;margin-top:9cqw;padding-left:var(--pad);display:grid;gap:5cqw}
+.line::before{content:"";position:absolute;left:calc(var(--rail) - .25cqw);top:1.5cqw;bottom:1.5cqw;width:.5cqw;background:rgb(247 247 242/.25);border-radius:9px}
 .tick{position:relative;display:grid;grid-template-columns:21cqw 1fr;gap:3cqw;align-items:baseline;font-size:3.6cqw;line-height:1.25}
-.tick::before{content:"";position:absolute;left:-6.6cqw;top:.9cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--forest);border:.5cqw solid var(--sage)}
+.tick::before{content:"";position:absolute;left:calc(var(--rail) - var(--pad) - 1.3cqw);top:.9cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--forest);border:.5cqw solid var(--sage)}
 .tick small{font:500 2.6cqw var(--mono);color:var(--sage);white-space:nowrap}
 .tick.end span{background:var(--butter);color:var(--ink);border-radius:999px;padding:.8cqw 2.6cqw;justify-self:start;font-weight:600}
 .tick.end::before{background:var(--butter);border-color:var(--butter)}
