@@ -76,7 +76,20 @@
         // taller than 1.4 of its shortest line box.
         const lineHeight = Math.min(...rects.map((r) => r.height));
         if (bottom - top > lineHeight * 1.4) return null;
-        return { top, bottom, mid: (top + bottom) / 2 };
+        const left = Math.min(...rects.map((r) => r.left)), right = Math.max(...rects.map((r) => r.right));
+        return { top, bottom, mid: (top + bottom) / 2, midX: (left + right) / 2 };
+      };
+      // A tilted card (transform: rotate) tilts its rows too: a label and its
+      // value on one line then sit at different heights on screen. Measure
+      // them in the card's own frame: the rotation of the row and every
+      // ancestor up to the post, undone about the page origin.
+      const tiltOf = (el) => {
+        let angle = 0;
+        for (let node = el; node && node !== post.parentElement; node = node.parentElement) {
+          const t = getComputedStyle(node).transform;
+          if (t && t !== "none") { const m = new DOMMatrix(t); angle += Math.atan2(m.b, m.a); }
+        }
+        return angle;
       };
       for (const row of content) {
         const display = getComputedStyle(row).display;
@@ -89,11 +102,15 @@
           .filter((n) => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && visible(n) && n.textContent.trim() && n.tagName !== "IMG"))
           .map((n) => ({ n, box: singleLine(n) }))
           .filter((i) => i.box);
+        const tilt = tiltOf(row), cos = Math.cos(tilt), sin = Math.sin(tilt);
+        // Centre height in the row's own frame (unchanged when nothing is tilted).
+        const level = (box) => -box.midX * sin + box.mid * cos;
         for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
           const a = items[i].box, b = items[j].box;
-          const overlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (overlap <= 0) continue; // different rows of a grid
-          const off = Math.abs(a.mid - b.mid) * scale;
+          const off = Math.abs(level(a) - level(b)) * scale;
+          // Different rows of a grid: the two texts do not share any height.
+          const half = ((a.bottom - a.top) + (b.bottom - b.top)) / 2 * Math.abs(cos);
+          if (off / scale >= half) continue;
           if (off > ALIGN) problems.push(`in ${name(row).slice(0, 40)}, "${items[i].n.textContent.trim().slice(0, 20)}" and "${items[j].n.textContent.trim().slice(0, 20)}" are ${Math.round(off)} px off one line (max ${ALIGN})`);
         }
       }
