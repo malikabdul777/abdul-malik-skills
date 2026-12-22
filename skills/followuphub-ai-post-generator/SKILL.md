@@ -154,6 +154,8 @@ Keep one log per series so variety survives across weeks, not only between neigh
 - **One full link, at the end:** `https://www.followuphub.ai/`, or a more relevant FollowUpHub page when one exists.
 - No hashtags, no second link, and no fact or number that isn't an approved claim.
 
+These show the pattern. Never reuse their first lines:
+
 | Post | First comment |
 |---|---|
 | Contact limits | Keep your past leads instead of choosing who to delete. Try FollowUpHub free for 14 days, no credit card required: https://www.followuphub.ai/ |
