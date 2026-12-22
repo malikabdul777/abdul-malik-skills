@@ -146,7 +146,18 @@ Keep one log per series so variety survives across weeks, not only between neigh
 10. Deliver three things: the PNG, the caption, and the first comment.
 
 **Caption:** the hook goes in the first line, about 200 characters before "see more". Then short paragraphs: the story, what FollowUpHub does, "Link in the first comment.", and an easy closing question.
-**First comment:** the offer and link, e.g. "Try it free for 14 days, no card needed: followuphub.ai".
+**First comment:** one line that follows on from this post, then the offer, then one link. 200 characters or fewer in total.
+
+- **The first line is new every time.** It names this post's problem or feature in fresh words. Don't repeat the hook or the ribbon, and don't reuse a line from another post.
+- **The offer is the same every time:** "Try FollowUpHub free for 14 days, no credit card required:".
+- **Posts about a plan-only feature** name the plan and invite the reader to see how it works, instead of the trial offer. Don't imply the trial includes that feature unless an approved claim says so.
+- **One full link, at the end:** `https://www.followuphub.ai/`, or a more relevant FollowUpHub page when one exists.
+- No hashtags, no second link, and no fact or number that isn't an approved claim.
+
+| Post | First comment |
+|---|---|
+| Contact limits | Keep your past leads instead of choosing who to delete. Try FollowUpHub free for 14 days, no credit card required: https://www.followuphub.ai/ |
+| Voice AI (Advanced plan) | The second try shouldn't depend on a sticky note. See how voice AI follow-up works on our Advanced plan: https://www.followuphub.ai/ |
 
 ## Red flags: stop and fix
 
@@ -159,6 +170,7 @@ Keep one log per series so variety survives across weeks, not only between neigh
 - A cryptic minimal line, e.g. "10+ hours a week, back." Back from what? For whom?
 - The sections read as separate boxes: no repeated key words, no visual bridge
 - A generic CTA copied across posts, a drawn button, or "click here"
+- A first comment that is only a link or only the offer, or whose first line would fit any other post
 - A stock person with no role in the story; an image that fails the image test
 - An object or bubble touching text, a face covered, or the ribbon covering the UI payoff
 - A card, line or object less than 40 px above the CTA ribbon, or a post that fails the layout check
