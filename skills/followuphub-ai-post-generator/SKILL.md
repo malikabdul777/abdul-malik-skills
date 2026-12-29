@@ -1,6 +1,6 @@
 ---
 name: followuphub-ai-post-generator
-description: Use when creating, redesigning, writing copy for, or reviewing FollowUpHub (followuphub.ai) LinkedIn or social media image posts, ad creatives or marketing graphics, or when generating photos and 3D assets for them with Codex CLI.
+description: Use when creating, redesigning, writing copy for, or reviewing FollowUpHub (followuphub.ai) LinkedIn or social media image or short video posts, ad creatives or marketing graphics, or when generating photos and 3D assets for them with Codex CLI.
 ---
 
 # FollowUpHub AI Post Generator
@@ -144,6 +144,8 @@ Keep one log per series so variety survives across weeks, not only between neigh
 8. Screenshot it, run the layout check (`layout-check.js`, see `design-language.md`) and check every red flag. Fix, then export to PNG.
 9. Add the post's line to the series log.
 10. Deliver three things: the PNG, the caption, and the first comment.
+
+**Video:** a post can also be a short film made from the same approved words. Read `video.md` first; it says when motion earns its place, how the story runs, and the sizes, motion and sound. `reference-video.json` is a finished film.
 
 **Caption:** the hook goes in the first line, about 200 characters before "see more". Then short paragraphs: the story, what FollowUpHub does, "Link in the first comment.", and an easy closing question.
 **First comment:** one line that follows on from this post, then the offer, then one link. 200 characters or fewer in total.

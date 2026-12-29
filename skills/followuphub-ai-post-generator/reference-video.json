@@ -1,0 +1,167 @@
+{
+  "design": {
+    "motion": "A counter runs from 0 to 42 seconds while a line travels from the submitted form to the first contact, so the viewer feels how short the wait is.",
+    "style": "big type on full colour fields, one giant number",
+    "opening": "butter field, problem line, giant 42 seconds, finished timeline",
+    "ending": "forest field, the same 42 in ivory, solution line, butter ribbon"
+  },
+  "images": [],
+  "css": ".pill{position:absolute;left:80px;top:80px;font:500 30px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:14px 30px;line-height:1.2;background:var(--ivory);color:var(--ink)}\n.serif{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:.92;white-space:nowrap}\nh1,h2{position:absolute;left:80px;top:168px}\nh1{font-size:120px} h1 em{font-style:italic;color:var(--forest)}\nh2.serif{font-size:84px;line-height:1.02} h2 span{display:block} h2 em{font-style:italic;color:var(--butter)}\n.num{position:absolute;left:76px;top:456px;font-size:520px}\n.unit{position:absolute;left:540px;top:746px;font-size:150px;font-style:italic}\n.label{position:absolute;left:80px;top:936px;font-size:42px;line-height:50px;letter-spacing:-.01em}\n.one{position:absolute;left:80px;top:1046px;font:500 32px/40px var(--mono)}\n.rail{position:absolute;left:80px;top:1148px;width:920px;height:28px}\n.rail i{position:absolute;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink)} .rail .end{right:0}\n.rail s,.rail u{position:absolute;left:14px;top:11px;width:892px;height:6px;background:rgba(23,25,22,.2)}\n.rail u{background:var(--ink)}\n.step{position:absolute;top:1194px;font-size:38px;line-height:46px;font-weight:600;letter-spacing:-.01em} .left{left:80px} .right{right:80px}\n#wait{background:var(--butter)}\n#done{background:var(--forest);color:var(--ivory)}\n#done .rail u{background:var(--ivory);left:0;width:906px} #done .rail .end{background:var(--butter)} #done .step,#done .unit{color:var(--butter)}\n.ribbon{position:absolute;left:0;right:0;bottom:0;background:var(--butter);color:var(--ink);padding:26px 80px;display:flex;align-items:center;gap:22px;font-size:34px;line-height:42px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}\n.ribbon span{margin-left:auto;font:500 30px var(--mono);color:var(--forest)}",
+  "scenes": [
+    {
+      "id": "wait",
+      "beat": 0.5,
+      "html": "<span class=\"pill\">For real estate agents</span><h1 class=\"serif\">Your new lead<br><em>is still waiting.</em></h1><div class=\"num serif\" id=\"count\"></div><div class=\"unit serif\">seconds</div><p class=\"label\">Average speed to lead,<br>form submission to first contact</p><p class=\"one\">One customer's result</p><div class=\"rail\"><s></s><u id=\"line\"></u><i></i><i class=\"end\" id=\"end\"></i></div><div class=\"step left\">Form submitted</div><div class=\"step right\" id=\"contact\">First contact</div>"
+    },
+    {
+      "id": "done",
+      "beat": 5,
+      "html": "<span class=\"pill\">For real estate agents</span><h2 class=\"serif\"><span id=\"s1\">FollowUpHub contacts</span><span id=\"s2\">new leads <em>by voice, SMS,</em></span><span id=\"s3\"><em>WhatsApp, and email.</em></span></h2><div class=\"num serif\">42</div><div class=\"unit serif\">seconds</div><p class=\"label\">Average speed to lead,<br>form submission to first contact</p><p class=\"one\">One customer's result</p><div id=\"track\"><div class=\"rail\"><u></u><i class=\"end\" id=\"dot\"></i></div><div class=\"step right\">First contact</div></div><div class=\"ribbon\" id=\"offer\"><i class=\"mark\"></i><p>Stop keeping new leads waiting,<br>free for 14 days</p><span>Link in comments ↓</span></div>"
+    }
+  ],
+  "end_beat": 9,
+  "motions": [
+    {
+      "target": "#line",
+      "beat": 1,
+      "seconds": 0.05,
+      "ease": "none",
+      "to": {
+        "scaleX": 0,
+        "transformOrigin": "0% 50%"
+      }
+    },
+    {
+      "target": "#line",
+      "beat": 1.25,
+      "seconds": 6.4,
+      "ease": "none",
+      "to": {
+        "scaleX": 1
+      }
+    },
+    {
+      "target": "#end",
+      "beat": 1,
+      "seconds": 0.05,
+      "ease": "none",
+      "to": {
+        "opacity": 0.55
+      }
+    },
+    {
+      "target": "#contact",
+      "beat": 1,
+      "seconds": 0.05,
+      "ease": "none",
+      "to": {
+        "opacity": 0.55
+      }
+    },
+    {
+      "target": "#s1",
+      "beat": 5,
+      "seconds": 0.5,
+      "ease": "expo.out",
+      "from": {
+        "y": 24,
+        "opacity": 0,
+        "blur": 6
+      },
+      "to": {
+        "y": 0,
+        "opacity": 1,
+        "blur": 0
+      }
+    },
+    {
+      "target": "#s2",
+      "beat": 5.25,
+      "seconds": 0.5,
+      "ease": "expo.out",
+      "from": {
+        "y": 24,
+        "opacity": 0,
+        "blur": 6
+      },
+      "to": {
+        "y": 0,
+        "opacity": 1,
+        "blur": 0
+      }
+    },
+    {
+      "target": "#s3",
+      "beat": 5.5,
+      "seconds": 0.5,
+      "ease": "expo.out",
+      "from": {
+        "y": 24,
+        "opacity": 0,
+        "blur": 6
+      },
+      "to": {
+        "y": 0,
+        "opacity": 1,
+        "blur": 0
+      }
+    },
+    {
+      "target": "#dot",
+      "beat": 5,
+      "seconds": 0.7,
+      "ease": "expo.out",
+      "from": {
+        "scale": 1.9
+      },
+      "to": {
+        "scale": 1
+      }
+    },
+    {
+      "target": "#track",
+      "beat": 6.75,
+      "seconds": 0.3,
+      "ease": "power3.in",
+      "to": {
+        "opacity": 0,
+        "blur": 6
+      }
+    },
+    {
+      "target": "#offer",
+      "beat": 7,
+      "seconds": 0.6,
+      "ease": "expo.out",
+      "from": {
+        "yPercent": 100
+      },
+      "to": {
+        "yPercent": 0
+      }
+    }
+  ],
+  "counters": [
+    {
+      "target": "#count",
+      "from": 0,
+      "to": 42,
+      "beat": 1,
+      "end_beat": 5
+    }
+  ],
+  "sounds": [
+    {
+      "beat": 1,
+      "sound": "click"
+    },
+    {
+      "beat": 5,
+      "sound": "pop"
+    }
+  ],
+  "settled": [
+    3,
+    6.5
+  ]
+}
